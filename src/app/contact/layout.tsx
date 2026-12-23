@@ -1,17 +1,19 @@
 import { Metadata } from 'next';
 import { SITE } from '@/data/site';
 
+const description = 'Contact Kelechi Alexander Ugoh about a website, mobile app, brand identity or collaboration.';
+
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Contact creative technologist Kelechi Alexander Ugoh about a project, idea, or collaboration.',
+  description,
   alternates: { canonical: `${SITE.url}/contact` },
   openGraph: {
-    title: 'Contact — Thunderboy', description: 'Contact creative technologist Kelechi Alexander Ugoh about a project, idea, or collaboration.',
-    url: `${SITE.url}/contact`, siteName: SITE.name, type: 'website', locale: 'en_NG',
+    title: 'Contact — Kelechi Ugoh (Thunderboy)', description,
+    url: `${SITE.url}/contact`, siteName: SITE.name, type: 'website', locale: 'en_GB',
     images: [{ url: `${SITE.url}/brand/social/thunderboy-share.png`, width: 1200, height: 630, type: 'image/png', alt: 'Thunderboy — Creative Technologist' }],
   },
   twitter: {
-    card: 'summary_large_image', title: 'Contact — Thunderboy', description: 'Contact creative technologist Kelechi Alexander Ugoh about a project, idea, or collaboration.',
+    card: 'summary_large_image', title: 'Contact — Kelechi Ugoh (Thunderboy)', description,
     images: [{ url: `${SITE.url}/brand/social/thunderboy-share.png`, alt: 'Thunderboy — Creative Technologist' }],
   },
 };

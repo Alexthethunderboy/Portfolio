@@ -1,7 +1,7 @@
 const CAPABILITIES = [
   {
-    title: "Digital products",
-    description: "Shaping the idea, experience, interface, and working product.",
+    title: "Websites and mobile apps",
+    description: "From the first idea to a live website or an app in both stores.",
   },
   {
     title: "Creative technology",
@@ -12,14 +12,15 @@ const CAPABILITIES = [
     description: "Identity systems and digital expression built around a clear idea.",
   },
   {
-    title: "Engineering",
-    description: "Accessible, maintainable implementation for the web.",
+    title: "Security",
+    description: "Training in security operations and application security, and applying it to my own projects.",
   },
 ] as const;
 
 const TECHNOLOGIES = [
   "React",
   "Next.js",
+  "Expo",
   "TypeScript",
   "Tailwind CSS",
   "Node.js",

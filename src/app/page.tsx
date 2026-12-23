@@ -1,32 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/TbIcons";
 import Hero from "@/components/layout/Hero";
 import ProjectGrid from "@/components/layout/ProjectGrid";
 import TechStack from "@/components/layout/TechStack";
-import { getProjects } from "@/lib/get-projects";
+import { PROJECTS } from "@/data/portfolio";
 import { SITE } from "@/data/site";
-import { getProjectSummary, getShortTechLabel } from "@/lib/project";
-
-export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: { absolute: `${SITE.name} — ${SITE.descriptor}` },
+  title: { absolute: SITE.title },
   description: SITE.description,
   alternates: { canonical: "/" },
 };
 
-async function getSelectedProjects() {
-  return (await getProjects()).slice(0, 4).map(project => ({
-    title: project.title,
-    description: getProjectSummary(project.title, project.oneLiner || project.description),
-    tags: project.techStack.flatMap(value => getShortTechLabel(value).split(",")).map(value => value.trim()).filter(Boolean),
-    thumbnail: project.thumbnail,
-  }));
-}
+const FEATURED = ["the-outback-grill", "jamin-ugoh", "credoreach", "kan-powers", "drawn", "orion-soc", "the-gardens-kept"];
 
-export default async function Homepage() {
-  const projects = await getSelectedProjects();
+export default function Homepage() {
+  const projects = FEATURED.flatMap((id) => PROJECTS.find((project) => project.id === id) ?? []);
 
   return (
     <>

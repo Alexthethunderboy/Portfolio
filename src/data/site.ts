@@ -1,14 +1,19 @@
+// Set NEXT_PUBLIC_SITE_URL when the custom domain is connected.
+const url = process.env.NEXT_PUBLIC_SITE_URL || "https://thunderboy.vercel.app";
+
 export const SITE = {
   name: "Thunderboy",
   founder: "Kelechi Alexander Ugoh",
   preferredName: "Alex",
   descriptor: "Creative Technologist",
+  title: "Kelechi Ugoh (Thunderboy) — Creative Technologist",
   description:
-    "The portfolio of Kelechi Alexander Ugoh, a creative technologist working across digital products, visual identity, creative direction, and code.",
-  url: "https://thunderboy.vercel.app",
+    "Kelechi Alexander Ugoh is a creative technologist designing brands and building websites and mobile apps as Thunderboy.",
+  location: "Worldwide",
+  url,
   email: "alexthegreatdeveloper@gmail.com",
   github: "https://github.com/Alexthethunderboy",
-  linkedin: "https://linkedin.com/in/kelechiugoh",
+  linkedin: "https://www.linkedin.com/in/thunderboy",
 } as const;
 
 export const NAV_ITEMS = [

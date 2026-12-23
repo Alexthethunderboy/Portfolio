@@ -1,7 +1,8 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { ArrowUpRight, Github, Linkedin, Send } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
+import { ArrowUpRight, Send } from "@/components/ui/TbIcons";
 import { SITE } from "@/data/site";
 import { createEmailDraft } from "@/lib/email-draft";
 

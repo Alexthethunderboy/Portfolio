@@ -10,16 +10,16 @@ import "react-toastify/dist/ReactToastify.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} — ${SITE.descriptor}`,
-    template: `%s — ${SITE.name}`,
+    default: SITE.title,
+    template: "%s — Kelechi Ugoh (Thunderboy)",
   },
   description: SITE.description,
   applicationName: SITE.name,
-  alternates: { canonical: SITE.url },
   authors: [{ name: SITE.founder, url: SITE.url }],
   creator: SITE.founder,
   keywords: [
     "Thunderboy",
+    "Kelechi Ugoh",
     "Kelechi Alexander Ugoh",
     "Alex",
     "creative technologist",
@@ -28,10 +28,11 @@ export const metadata: Metadata = {
     "front-end engineering",
     "design engineering",
     "digital product",
-    "Next.js developer",
+    "web developer",
+    "app developer",
   ],
   openGraph: {
-    title: `${SITE.name} — ${SITE.descriptor}`,
+    title: SITE.title,
     description: SITE.description,
     url: SITE.url,
     siteName: SITE.name,
@@ -44,12 +45,12 @@ export const metadata: Metadata = {
         type: "image/png",
       },
     ],
-    locale: "en_NG",
+    locale: "en_GB",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} — ${SITE.descriptor}`,
+    title: SITE.title,
     description: SITE.description,
     images: [{ url: `${SITE.url}/brand/social/thunderboy-share.png`, alt: "Thunderboy — Creative Technologist" }],
   },
@@ -57,14 +58,30 @@ export const metadata: Metadata = {
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: SITE.founder,
-  alternateName: [SITE.preferredName, SITE.name],
-  url: SITE.url,
-  description: SITE.description,
-  email: `mailto:${SITE.email}`,
-  jobTitle: SITE.descriptor,
-  sameAs: [SITE.github, SITE.linkedin],
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE.url}/#person`,
+      name: SITE.founder,
+      alternateName: ["Kelechi Ugoh", "Alex Ugoh", SITE.name],
+      url: SITE.url,
+      image: `${SITE.url}/assets/profile-pic.webp`,
+      description: SITE.description,
+      email: `mailto:${SITE.email}`,
+      jobTitle: SITE.descriptor,
+      knowsAbout: ["Web development", "Mobile app development", "Brand identity", "Interface design", "Application security"],
+      worksFor: { "@id": `${SITE.url}/#practice` },
+      sameAs: [SITE.github, SITE.linkedin],
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE.url}/#practice`,
+      name: SITE.name,
+      url: SITE.url,
+      logo: `${SITE.url}/brand/icons/thunderboy-icon-512.png`,
+      founder: { "@id": `${SITE.url}/#person` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

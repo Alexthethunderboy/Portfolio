@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/TbIcons";
 import { SITE } from "@/data/site";
 
 const VALUES = [
@@ -31,10 +31,10 @@ export default function AboutPage() {
             <p className="mt-4 text-lg leading-7 text-voltage">Creative technologist.</p>
             <div className="mt-8 max-w-2xl space-y-5 text-base leading-7 text-white/[0.64] sm:text-lg sm:leading-8">
               <p>
-                I work across product thinking, frontend engineering, visual identity, creative direction, and multidisciplinary systems.
+                I don&apos;t fit neatly into one job title. I shape brands, design interfaces, and build the websites and mobile apps behind them, often on the same project.
               </p>
               <p>
-                My technical foundation is React, Next.js, and TypeScript. I&apos;m also developing deeper capability in application and cloud security.
+                Most recently I built The Outback Grill&apos;s ordering website, iPhone and Android apps, and staff dashboard. I work mainly in React, Next.js, Expo and TypeScript, and I&apos;m training in security operations and application security with 10Alytics.
               </p>
             </div>
           </div>
@@ -42,7 +42,7 @@ export default function AboutPage() {
           <div className="lg:col-span-4 lg:col-start-9">
             <div className="relative mx-auto aspect-[4/4.5] sm:aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[1.75rem] border border-white/[0.12] bg-white/[0.04]">
               <Image
-                src="/assets/profile-pic.jpg"
+                src="/assets/profile-pic.webp"
                 alt="Kelechi Alexander Ugoh"
                 fill
                 priority
@@ -51,7 +51,7 @@ export default function AboutPage() {
               />
               <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-carbon/55 to-transparent" />
             </div>
-            <p className="mt-4 text-center text-sm text-white/65">{SITE.name} is the name I publish my work under.</p>
+            <p className="mt-4 text-center text-sm text-white/65">{SITE.name} is my independent practice, working worldwide.</p>
           </div>
         </div>
       </section>

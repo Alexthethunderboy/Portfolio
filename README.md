@@ -9,7 +9,7 @@ The visual direction brings the original portfolio's atmospheric background, cen
 - Next.js 15 App Router
 - React 19 and TypeScript
 - Tailwind CSS
-- Sanity for portfolio content
+- Project content in the repository, with Sanity for additions
 - A clearly labelled email-app draft for contact
 
 ## Local development
@@ -26,6 +26,7 @@ Open `http://localhost:3000`.
 Create `.env.local` with the services used by your environment. Keep values out of Git.
 
 ```text
+NEXT_PUBLIC_SITE_URL=
 NEXT_PUBLIC_SANITY_PROJECT_ID=
 NEXT_PUBLIC_SANITY_DATASET=
 NEXT_PUBLIC_SANITY_API_VERSION=
@@ -44,16 +45,9 @@ npm run start
 
 ## Content model
 
-Projects are managed in Sanity and support:
+Public projects live in `src/data/portfolio.ts`, in display order and grouped as client and collaborator work, products, security, or experiments. Preview images are pre-sized WebP files in `public/projects/previews`.
 
-- title and one-line summary;
-- detailed description;
-- thumbnail;
-- technology list;
-- live and source URLs;
-- situation, task, action, and result notes.
-
-The public Work page keeps each project concise. The longer notes remain available in Sanity for future case studies. Claims and metrics should be supported before publication.
+A new project added in Sanity appears under Experiments. Titles already in the file, or listed in `HIDDEN_PROJECT_IDS`, are skipped. Support claims and metrics before publishing them.
 
 ## Brand assets
 

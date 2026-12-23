@@ -1,23 +1,18 @@
+import type { ProjectCategory } from "@/data/portfolio";
+
+export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
+  client: "Client & collaborator",
+  product: "Product",
+  security: "Security",
+  experiment: "Experiment",
+};
+
 export function toProjectId(title: string) {
   return title
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
-}
-
-const PROJECT_SUMMARIES: Record<string, string> = {
-  taxable: "A Nigerian tax calculator, SME checker, and private document vault.",
-  thunderweather: "A weather dashboard with forecasts, maps, and clear data visualisations.",
-  thegriot: "An interactive globe for exploring history, oral traditions, and contested narratives.",
-  cinechive: "A local-first archive for discovering and collecting cinema.",
-  drawn: "A culture picker for films, music, and books.",
-  "kan powers": "A service enquiry website for property maintenance and facility support.",
-  "the thunderspace": "A personal digital space for my work, interests, and ideas.",
-};
-
-export function getProjectSummary(title: string, fallback?: string) {
-  return PROJECT_SUMMARIES[title.trim().toLowerCase()] || refinePortfolioCopy(fallback);
 }
 
 export function getShortTechLabel(value: string) {

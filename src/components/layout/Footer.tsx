@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/TbIcons";
 import Link from "next/link";
 import { SITE } from "@/data/site";
 
@@ -34,8 +34,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-5 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Thunderboy</p>
-          <p>Designed and built by {SITE.founder}.</p>
+          <p>© {new Date().getFullYear()} Thunderboy · {SITE.location}</p>
+          <p>The independent practice of {SITE.founder}.</p>
         </div>
       </div>
     </footer>

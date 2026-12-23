@@ -1,37 +1,327 @@
+export type ProjectCategory = "client" | "product" | "security" | "experiment";
+
 export interface Project {
-    id: string;
-    title: string;
-    description: string;
-    oneLiner: string;
-    techStack: string[];
-    thumbnail: string;
-    liveUrl: string;
-    githubUrl: string;
-    notes?: { aim: string; approach: string; scope: string };
-    star: {
-        situation: string;
-        task: string;
-        action: string;
-        result: string;
-    };
+  id: string;
+  title: string;
+  category: ProjectCategory;
+  year?: string;
+  oneLiner: string;
+  techStack: string[];
+  thumbnail: string;
+  liveUrl: string;
+  githubUrl: string;
+  storeLinks?: { label: string; url: string }[];
+  notes?: { aim: string; approach: string; status: string };
 }
 
-export interface Skill {
-    name: string;
-    icon: string;
-    category: 'frontend' | 'backend' | 'tools' | 'frameworks';
-}
+const GITHUB = "https://github.com/Alexthethunderboy";
 
-export const SKILLS: Skill[] = [
-    { name: 'React', icon: 'react', category: 'frontend' },
-    { name: 'Next.js', icon: 'nextjs', category: 'frontend' },
-    { name: 'TypeScript', icon: 'typescript', category: 'frontend' },
-    { name: 'Tailwind CSS', icon: 'tailwind', category: 'frontend' },
-    { name: 'Node.js', icon: 'nodejs', category: 'backend' },
-    { name: 'MongoDB', icon: 'mongodb', category: 'backend' },
-    { name: 'PostgreSQL', icon: 'postgresql', category: 'backend' },
-    { name: 'Prisma', icon: 'prisma', category: 'tools' },
-    { name: 'Framer Motion', icon: 'framer', category: 'frontend' },
-    { name: 'Git', icon: 'git', category: 'tools' },
-    { name: 'Docker', icon: 'docker', category: 'tools' },
+/** Public work in display order. The first entry leads the Home and Work pages. */
+export const PROJECTS: Project[] = [
+  {
+    id: "the-outback-grill",
+    title: "The Outback Grill",
+    category: "client",
+    year: "2026",
+    oneLiner: "Restaurant ordering on the web, iPhone and Android, with the staff tools behind it.",
+    techStack: ["Next.js", "Expo", "React Native", "Supabase"],
+    thumbnail: "/projects/previews/the-outback-grill.webp",
+    liveUrl: "https://theoutbackgrill.com",
+    githubUrl: "",
+    storeLinks: [
+      { label: "App Store", url: "https://apps.apple.com/app/the-outback-grill/id6838264616" },
+      { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.theoutbackgrill.app" },
+    ],
+    notes: {
+      aim: "Let customers of a restaurant in Uyo order for delivery, pickup or dine in, and let staff run every order from one place.",
+      approach: "A Next.js website, an Expo app and a staff dashboard share one set of ordering rules. Customers pay online through Paystack, and staff manage the menu, orders, delivery and support chat.",
+      status: "Live. The website and iPhone app launched in December 2026, followed by Google Play the same month.",
+    },
+  },
+  {
+    id: "jamin-ugoh",
+    title: "Jamin Ugoh",
+    category: "client",
+    year: "2026",
+    oneLiner: "A cinematic portfolio for a writer, director and cinematographer.",
+    techStack: ["Next.js", "Sanity", "Framer Motion"],
+    thumbnail: "/projects/previews/jamin-ugoh.webp",
+    liveUrl: "https://jaminugoh.vercel.app",
+    githubUrl: `${GITHUB}/jaminugoh`,
+    notes: {
+      aim: "Give a filmmaker's work the atmosphere of a title sequence, with an easy route to working together.",
+      approach: "Full-screen imagery and restrained type lead into an archive of film work and trailers, managed through Sanity.",
+      status: "Live.",
+    },
+  },
+  {
+    id: "credoreach",
+    title: "CredoReach",
+    category: "client",
+    year: "2026",
+    oneLiner: "A brand refresh and website for a growth and content agency.",
+    techStack: ["Brand identity", "Next.js", "TypeScript"],
+    thumbnail: "/projects/previews/credoreach.webp",
+    liveUrl: "https://credoreach.vercel.app",
+    githubUrl: `${GITHUB}/credoreach`,
+    notes: {
+      aim: "Turn a busy social media presence into one clear offer: Build. Promote. Grow.",
+      approach: "I audited the existing brand, explored three logo directions and developed the Aperture Beam mark. The same signal idea then shapes the website.",
+      status: "First version of the identity and website is online.",
+    },
+  },
+  {
+    id: "kan-powers",
+    title: "Kan Powers",
+    category: "client",
+    year: "2026",
+    oneLiner: "A service enquiry website for property maintenance and facility support.",
+    techStack: ["Next.js", "TypeScript", "React"],
+    thumbnail: "/projects/previews/kan-powers.webp",
+    liveUrl: "https://kanpowers.vercel.app",
+    githubUrl: `${GITHUB}/kanpowers`,
+    notes: {
+      aim: "Take customers from choosing a service to a detailed enquiry without a phone call.",
+      approach: "The enquiry form turns a request into a ready-to-send WhatsApp message, with consent asked first. Campaign links show which advert brought each enquiry.",
+      status: "Live, with a matching set of campaign adverts.",
+    },
+  },
+  {
+    id: "dirdeo",
+    title: "DirDeo",
+    category: "client",
+    year: "2026",
+    oneLiner: "A videography and photography portfolio for Diotu Isaac.",
+    techStack: ["Next.js", "Sanity", "Framer Motion"],
+    thumbnail: "/projects/previews/dirdeo.webp",
+    liveUrl: "https://dirdeo.vercel.app/",
+    githubUrl: `${GITHUB}/dirdeo`,
+    notes: {
+      aim: "Put moving image first and make new work easy to add.",
+      approach: "Projects live in Sanity, so film and photo work can be published without touching code. The layout adapts to portrait and landscape video.",
+      status: "Live.",
+    },
+  },
+  {
+    id: "ace-in-art",
+    title: "Ace-in-art",
+    category: "client",
+    year: "2026",
+    oneLiner: "A portfolio and digital archive for the artist Achilihu Chinedu Emmanuel.",
+    techStack: ["Next.js", "Sanity", "Framer Motion"],
+    thumbnail: "/projects/previews/aceinart.webp",
+    liveUrl: "https://aceinart.vercel.app/",
+    githubUrl: `${GITHUB}/aceinart`,
+    notes: {
+      aim: "Keep artworks, exhibitions and visual experiments in one lasting archive.",
+      approach: "A Sanity-backed collection with a lightbox for looking closely at each piece.",
+      status: "Live.",
+    },
+  },
+  {
+    id: "unl-imitedart",
+    title: "Unl.imitedart",
+    category: "client",
+    year: "2026",
+    oneLiner: "A logo system for the artist Ace, drawn from a single gesture.",
+    techStack: ["Logo design", "Brand identity", "Vector artwork"],
+    thumbnail: "/projects/previews/unl-imitedart.webp",
+    liveUrl: "",
+    githubUrl: "",
+    notes: {
+      aim: "Give an artist one recognisable mark for a website, a signature or a small profile picture.",
+      approach: "I opened up the artist's original gesture into a flowing symbol, then paired it with the full name in light, dark and single-colour versions.",
+      status: "Approved by the artist.",
+    },
+  },
+  {
+    id: "drawn",
+    title: "DRAWN",
+    category: "product",
+    year: "2026",
+    oneLiner: "A culture picker that chooses your next film, album or book.",
+    techStack: ["Next.js", "React", "Tailwind CSS"],
+    thumbnail: "/projects/previews/drawn.webp",
+    liveUrl: "https://drawn-eta.vercel.app/",
+    githubUrl: `${GITHUB}/drawn`,
+    notes: {
+      aim: "End the scroll: one good pick instead of another list.",
+      approach: "It blends ranking sources with local lists, skips any source that is down, and draws one item. Automated tests cover the logic, and profile PINs are hashed.",
+      status: "Live. Saved picks stay private to your browser; syncing between devices is the next step.",
+    },
+  },
+  {
+    id: "taxable",
+    title: "TaxAble",
+    category: "product",
+    year: "2026",
+    oneLiner: "A Nigerian tax calculator and small-business checker.",
+    techStack: ["Next.js", "TypeScript", "Supabase"],
+    thumbnail: "/projects/previews/taxable.webp",
+    liveUrl: "https://taxable-psi.vercel.app/",
+    githubUrl: `${GITHUB}/taxable`,
+    notes: {
+      aim: "Make the 2026 Nigerian tax rules understandable for individuals and small businesses.",
+      approach: "A tested calculation engine works through the tax bands, and database rules keep each user's records separate.",
+      status: "Working product. Stronger sign-in and document security come next. It gives estimates, not tax advice.",
+    },
+  },
+  {
+    id: "learning-studio",
+    title: "Learning Studio",
+    category: "product",
+    year: "2026",
+    oneLiner: "A calm study space for adults learning with a tutor.",
+    techStack: ["Next.js", "TypeScript", "Supabase"],
+    thumbnail: "/projects/previews/learning-studio.webp",
+    liveUrl: "",
+    githubUrl: "",
+    notes: {
+      aim: "Help an adult learner build English and study skills at their own pace, including basic computer practice.",
+      approach: "Lessons, assignments and tutor feedback share one simple space, with printable textbooks and workbooks. Automated checks cover keyboard use, small screens and accessibility.",
+      status: "Private pilot. Learner work stays in the browser while secure accounts are developed.",
+    },
+  },
+  {
+    id: "cinechive",
+    title: "CineChive",
+    category: "product",
+    year: "2026",
+    oneLiner: "A private film archive I built for my family.",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    thumbnail: "/projects/previews/cinechive.webp",
+    liveUrl: "",
+    githubUrl: `${GITHUB}/cinechive`,
+    notes: {
+      aim: "Give one household a shared place to discover films and keep a personal library and journal.",
+      approach: "Film catalogues supply discovery, while personal records stay in the browser with export and import for backup.",
+      status: "In use at home, so the source is public and the site is not linked.",
+    },
+  },
+  {
+    id: "alienmint",
+    title: "AlienMint",
+    category: "product",
+    year: "2026",
+    oneLiner: "An NFT smart contract with a mint you can try without a wallet.",
+    techStack: ["Solidity", "Next.js", "TypeScript", "Wagmi"],
+    thumbnail: "/projects/previews/alienmint.webp",
+    liveUrl: "https://alienmint.vercel.app/",
+    githubUrl: `${GITHUB}/alienmint`,
+    notes: {
+      aim: "Explain minting to people who have never used a crypto wallet.",
+      approach: "The contract uses OpenZeppelin's guards and has 31 tests, including randomised fuzz tests. The website walks through a simulated mint.",
+      status: "Interactive demo. The next step is a public test-network release.",
+    },
+  },
+  {
+    id: "orion-soc",
+    title: "Orion SOC",
+    category: "security",
+    year: "2026",
+    oneLiner: "A security desk prototype where AI suggests and people decide.",
+    techStack: ["React", "TypeScript", "Security operations"],
+    thumbnail: "/projects/previews/orion-soc.webp",
+    liveUrl: "",
+    githubUrl: "",
+    notes: {
+      aim: "Show how a security team could use an AI assistant without letting it close alerts or approve action by itself.",
+      approach: "Each suggestion sits beside the source evidence. Simple rules flag unsupported claims, contradictions and underrated severity before an analyst decides.",
+      status: "Prototype for the 10Alytics Hackathon 2026, using made-up alerts and pre-written assistant answers.",
+    },
+  },
+  {
+    id: "netcore",
+    title: "NetCore",
+    category: "security",
+    year: "2026",
+    oneLiner: "A three-department office network, configured and tested in simulation.",
+    techStack: ["Cisco Packet Tracer", "DHCP", "Access control"],
+    thumbnail: "/projects/previews/netcore.webp",
+    liveUrl: "",
+    githubUrl: `${GITHUB}/netcore-network-lab`,
+    notes: {
+      aim: "Connect three departments, assign addresses automatically and block one kind of traffic without breaking the rest.",
+      approach: "One router serves three separate networks and applies a targeted filter. I recorded the tests and their limits.",
+      status: "Completed coursework, simulated in Packet Tracer.",
+    },
+  },
+  {
+    id: "the-gardens-kept",
+    title: "The Gardens Kept",
+    category: "experiment",
+    year: "2026",
+    oneLiner: "A mystery comic set in a future shaped by African ecology and technology.",
+    techStack: ["World-building", "Story", "Art direction"],
+    thumbnail: "/projects/previews/the-gardens-kept.webp",
+    liveUrl: "",
+    githubUrl: "",
+    notes: {
+      aim: "Imagine advanced technology as something shared, repairable and rooted in living places.",
+      approach: "I am directing the world, cast and story, with a character guide, a production plan and a pilot of the first issue.",
+      status: "In development. Current artwork is concept art; the final pages are still to be drawn.",
+    },
+  },
+  {
+    id: "thunderboy-identity",
+    title: "Thunderboy identity",
+    category: "experiment",
+    year: "2026",
+    oneLiner: "The brand system behind this website.",
+    techStack: ["Brand identity", "Logo design", "Design system"],
+    thumbnail: "/projects/previews/thunderboy-identity.webp",
+    liveUrl: "",
+    githubUrl: "",
+    notes: {
+      aim: "Build one identity for design, code and security work: precision with voltage.",
+      approach: "A custom wordmark cut by a transparent strike, a hand-drawn bolt, a tight palette, matching interface icons and document templates.",
+      status: "In use across this site.",
+    },
+  },
+  {
+    id: "thegriot",
+    title: "TheGriot",
+    category: "experiment",
+    year: "2026",
+    oneLiner: "A globe that sets written history beside oral tradition.",
+    techStack: ["Next.js", "Deck.gl", "PostGIS", "Gemini"],
+    thumbnail: "/projects/previews/thegriot.webp",
+    liveUrl: "",
+    githubUrl: `${GITHUB}/thegriot`,
+    notes: {
+      aim: "Show how the same place can hold more than one account of its past.",
+      approach: "Each place has four eras, with the written consensus and contested or oral accounts side by side.",
+      status: "Prototype. The histories are unreviewed drafts, and the next step is sourced, reviewed material.",
+    },
+  },
+  {
+    id: "dumami-hair",
+    title: "Dumami Hair",
+    category: "experiment",
+    year: "2026",
+    oneLiner: "A website concept for a braider in Romford and London.",
+    techStack: ["HTML", "CSS", "JavaScript"],
+    thumbnail: "/projects/previews/dumamihair.webp",
+    liveUrl: "https://dumamihair.vercel.app/",
+    githubUrl: `${GITHUB}/dumamihair`,
+    notes: {
+      aim: "Make protective styles easy to browse and booking easy to understand.",
+      approach: "An editorial style catalogue leads into a four-step booking preview.",
+      status: "Concept. Real prices, dates and bookings follow once the design is approved.",
+    },
+  },
+  {
+    id: "thunderweather",
+    title: "ThunderWeather",
+    category: "experiment",
+    year: "2024",
+    oneLiner: "A weather dashboard with forecasts, maps and clear charts.",
+    techStack: ["Next.js", "TypeScript", "OpenWeather API"],
+    thumbnail: "/projects/previews/thunderweather.webp",
+    liveUrl: "https://thunderweather.vercel.app/",
+    githubUrl: `${GITHUB}/weatherApp`,
+  },
 ];
+
+/** CMS entries kept out of the public list. */
+export const HIDDEN_PROJECT_IDS = ["shopper", "the-thunderspace"];
