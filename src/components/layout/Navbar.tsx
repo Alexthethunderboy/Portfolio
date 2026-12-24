@@ -66,9 +66,9 @@ export default function Navbar() {
   }, [isOpen]);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className="glass-panel pointer-events-auto mx-auto flex min-h-14 max-w-3xl items-center justify-between rounded-full px-3 sm:px-4">
-        <Link href="/" aria-label="Thunderboy home" className="flex min-h-11 shrink-0 items-center px-2">
+    <header className="pointer-events-none site-header fixed inset-x-0 top-0 z-50">
+      <div className="site-shell pointer-events-auto flex min-h-16 items-center justify-between md:min-h-20">
+        <Link href="/" aria-label="Thunderboy home" className="flex min-h-11 shrink-0 items-center">
           <Image
             src="/brand/logos/thunderboy-wordmark-white.svg"
             alt="Thunderboy"
@@ -79,7 +79,7 @@ export default function Navbar() {
           />
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
           {NAV_ITEMS.map((item) => {
             const active = activePathname === item.href;
             return (
@@ -87,11 +87,10 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex min-h-10 items-center rounded-full px-4 text-sm font-bold transition-colors duration-200 ${
-                  active ? "bg-white/10 text-white" : "text-white/[0.55] hover:bg-white/[0.06] hover:text-white"
+                className={`flex min-h-11 min-w-11 items-center justify-center text-base font-bold underline-offset-8 transition-colors duration-200 ${
+                  active ? "text-white underline decoration-voltage decoration-[3px]" : "text-white/75 hover:text-white"
                 }`}
               >
-                {active && <span aria-hidden="true" className="mr-2 size-1.5 rounded-full bg-voltage" />}
                 {item.label}
               </Link>
             );
@@ -131,7 +130,7 @@ export default function Navbar() {
           aria-label="Navigation menu"
           className="pointer-events-auto fixed inset-0 -z-10 flex items-center bg-carbon/95 px-6 pt-24 backdrop-blur-3xl md:hidden"
         >
-          <nav aria-label="Mobile navigation" className="mx-auto flex w-full max-w-md flex-col items-stretch">
+          <nav aria-label="Mobile navigation" className="flex w-full flex-col items-stretch">
             {NAV_ITEMS.map((item) => {
               const active = activePathname === item.href;
               return (
@@ -139,7 +138,7 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`display-heading border-b border-white/10 py-5 text-center text-5xl transition-colors ${
+                  className={`display-heading border-b border-white/10 py-5 text-left text-5xl transition-colors ${
                     active ? "text-voltage" : "text-white/70 hover:text-white"
                   }`}
                 >

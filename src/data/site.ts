@@ -14,6 +14,7 @@ export const SITE = {
   email: "alexthegreatdeveloper@gmail.com",
   github: "https://github.com/Alexthethunderboy",
   linkedin: "https://www.linkedin.com/in/thunderboy",
+  resume: "/Kelechi_Alexander_Ugoh_Resume.pdf",
 } as const;
 
 export const NAV_ITEMS = [

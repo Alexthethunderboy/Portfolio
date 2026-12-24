@@ -4,8 +4,6 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CosmicBackground from "@/components/layout/CosmicBackground";
 import { SITE } from "@/data/site";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -95,11 +93,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Navbar />
         <main id="main-content">{children}</main>
         <Footer />
-        <ToastContainer
-          position="bottom-right"
-          theme="dark"
-          toastClassName="!rounded-2xl !border !border-white/[0.15] !bg-carbon !font-body !text-white"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}

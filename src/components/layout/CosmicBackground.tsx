@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { BACKGROUND_EVENT, isBackgroundPaused } from "@/lib/background-motion";
 
 interface Star {
   x: number;
@@ -10,6 +11,9 @@ interface Star {
   alpha: number;
   phase: number;
 }
+
+const FRAME_MS = 1000 / 30;
+const TURN = Math.PI * 2;
 
 function seededRandom(seed: number) {
   let value = seed >>> 0;
@@ -25,25 +29,19 @@ function createStars(count: number): Star[] {
     x: random(),
     y: random(),
     depth: 0.2 + random() * 0.8,
-    size: 0.35 + random() * 1.5,
-    alpha: 0.18 + random() * 0.64,
-    phase: random() * Math.PI * 2,
+    size: 0.7 + random() * 1.7,
+    alpha: 0.4 + random() * 0.6,
+    phase: random() * TURN,
   }));
 }
 
-function drawGalaxy(
-  context: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  radius: number,
-  rotation: number,
-  alpha: number,
-  time: number,
-) {
-  context.save();
-  context.translate(x, y);
-  context.rotate(rotation + time * 0.000004);
-  context.scale(1, 0.34);
+/** The galaxy is drawn once off screen, then turned as a picture. */
+function createGalaxy(radius: number, alpha: number) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = radius * 2;
+  const context = canvas.getContext("2d");
+  if (!context) return canvas;
+  context.translate(radius, radius);
 
   const haze = context.createRadialGradient(0, 0, 0, 0, 0, radius);
   haze.addColorStop(0, `rgba(255, 246, 194, ${alpha * 1.4})`);
@@ -51,242 +49,141 @@ function drawGalaxy(
   haze.addColorStop(0.45, `rgba(255, 176, 0, ${alpha * 0.28})`);
   haze.addColorStop(1, "rgba(255, 212, 0, 0)");
   context.fillStyle = haze;
-  context.beginPath();
-  context.arc(0, 0, radius, 0, Math.PI * 2);
-  context.fill();
+  context.fillRect(-radius, -radius, radius * 2, radius * 2);
 
   for (let arm = 0; arm < 3; arm += 1) {
-    for (let step = 3; step <= 72; step += 2) {
+    for (let step = 3; step <= 72; step += 1) {
       const progress = step / 72;
-      const angle = progress * Math.PI * 3.2 + arm * ((Math.PI * 2) / 3);
-      const distance = radius * 0.08 + progress * radius * 0.78;
-      const pointX = Math.cos(angle) * distance;
-      const pointY = Math.sin(angle) * distance;
-      const particleAlpha = alpha * (0.42 - progress * 0.25);
-      context.fillStyle = `rgba(255, 225, 82, ${particleAlpha})`;
+      const angle = progress * Math.PI * 3.2 + (arm * TURN) / 3;
+      const distance = radius * (0.08 + progress * 0.78);
+      context.fillStyle = `rgba(255, 225, 82, ${alpha * (2.4 - progress * 1.8)})`;
       context.beginPath();
-      context.arc(pointX, pointY, Math.max(0.6, radius * (0.012 - progress * 0.006)), 0, Math.PI * 2);
+      context.arc(Math.cos(angle) * distance, Math.sin(angle) * distance, Math.max(0.8, radius * (0.01 - progress * 0.005)), 0, TURN);
       context.fill();
     }
   }
-
-  context.restore();
+  return canvas;
 }
 
-function drawBlackHole(
-  context: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  radius: number,
-  time: number,
-) {
-  context.save();
-  context.translate(x, y);
-  context.rotate(-0.17 + Math.sin(time * 0.00008) * 0.025);
-
-  const corona = context.createRadialGradient(0, 0, radius * 0.45, 0, 0, radius * 2.65);
-  corona.addColorStop(0, "rgba(255, 244, 177, 0.62)");
-  corona.addColorStop(0.24, "rgba(255, 212, 0, 0.36)");
-  corona.addColorStop(0.58, "rgba(255, 170, 0, 0.11)");
-  corona.addColorStop(1, "rgba(255, 212, 0, 0)");
-  context.fillStyle = corona;
-  context.beginPath();
-  context.arc(0, 0, radius * 2.65, 0, Math.PI * 2);
-  context.fill();
-
-  context.save();
-  context.scale(1, 0.3);
-  for (let ring = 0; ring < 10; ring += 1) {
-    const ringRadius = radius * (1.05 + ring * 0.13);
-    context.beginPath();
-    context.arc(0, 0, ringRadius, 0, Math.PI * 2);
-    context.strokeStyle = `rgba(255, ${220 - ring * 7}, 0, ${0.34 - ring * 0.022})`;
-    context.lineWidth = Math.max(1, radius * (0.13 - ring * 0.007));
-    context.stroke();
-  }
-  context.restore();
-
-  const core = context.createRadialGradient(-radius * 0.15, -radius * 0.15, 0, 0, 0, radius * 1.08);
-  core.addColorStop(0, "#000000");
-  core.addColorStop(0.72, "#010101");
-  core.addColorStop(0.9, "rgba(5, 5, 5, 0.98)");
-  core.addColorStop(1, "rgba(5, 5, 5, 0)");
-  context.fillStyle = core;
-  context.beginPath();
-  context.arc(0, 0, radius * 1.08, 0, Math.PI * 2);
-  context.fill();
-
-  context.restore();
-}
-
-function drawPulsar(
-  context: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  length: number,
-  time: number,
-) {
-  const angle = -0.72 + Math.sin(time * 0.00016) * 0.12;
-  const pulse = 0.5 + Math.sin(time * 0.0011) * 0.12;
-
-  context.save();
-  context.translate(x, y);
-  context.rotate(angle);
-  const beam = context.createLinearGradient(-length, 0, length, 0);
-  beam.addColorStop(0, "rgba(255, 212, 0, 0)");
-  beam.addColorStop(0.46, `rgba(255, 220, 46, ${0.08 * pulse})`);
-  beam.addColorStop(0.5, `rgba(255, 246, 194, ${0.52 * pulse})`);
-  beam.addColorStop(0.54, `rgba(255, 220, 46, ${0.08 * pulse})`);
-  beam.addColorStop(1, "rgba(255, 212, 0, 0)");
-  context.strokeStyle = beam;
-  context.lineWidth = 1.2;
-  context.beginPath();
-  context.moveTo(-length, 0);
-  context.lineTo(length, 0);
-  context.stroke();
-  context.restore();
-
-  const glow = context.createRadialGradient(x, y, 0, x, y, 24);
-  glow.addColorStop(0, `rgba(255, 255, 235, ${0.9 * pulse})`);
-  glow.addColorStop(0.18, `rgba(255, 212, 0, ${0.46 * pulse})`);
-  glow.addColorStop(1, "rgba(255, 212, 0, 0)");
-  context.fillStyle = glow;
-  context.beginPath();
-  context.arc(x, y, 24, 0, Math.PI * 2);
-  context.fill();
-}
-
+/** A living night sky: drifting stars, a turning galaxy and a shooting star now and then. */
 export default function CosmicBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvasElement = canvasRef.current;
-    if (!canvasElement) return;
-
-    const canvasContext = canvasElement.getContext("2d", { alpha: true });
-    if (!canvasContext) return;
-
-    const canvas = canvasElement;
-    const context = canvasContext;
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const coarsePointer = window.matchMedia("(pointer: coarse)");
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    let stars = createStars(width < 640 ? 110 : width < 1024 ? 180 : 280);
-    let frameId = 0;
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
+    let width = 0;
+    let height = 0;
+    let stars: Star[] = [];
+    let galaxy = createGalaxy(1, 0);
+    let time = 0;
+    let previous = 0;
+    let frame = 0;
+    let nextMeteor = 3;
+    let meteor: { x: number; y: number; start: number } | null = null;
 
-    function draw(time: number) {
+    function draw() {
+      if (!context) return;
       context.clearRect(0, 0, width, height);
-      currentX += (targetX - currentX) * 0.035;
-      currentY += (targetY - currentY) * 0.035;
-      const driftX = reducedMotion.matches ? 0 : Math.sin(time * 0.000045) * 5;
-      const driftY = reducedMotion.matches ? 0 : Math.cos(time * 0.00004) * 4;
 
       for (const star of stars) {
-        const x = star.x * width + currentX * 18 * star.depth + driftX * star.depth;
-        const y = star.y * height + currentY * 12 * star.depth + driftY * star.depth;
-        const twinkle = reducedMotion.matches ? 1 : 0.78 + Math.sin(time * 0.0007 + star.phase) * 0.22;
+        // Near stars drift faster and move further with the scroll.
+        const x = (star.x * width + time * star.depth * 5) % width;
+        const y = (((star.y * height - window.scrollY * star.depth * 0.12) % height) + height) % height;
+        const twinkle = 0.7 + 0.3 * Math.sin(time * (0.6 + star.depth) + star.phase);
         context.fillStyle = `rgba(255, ${Math.round(225 + star.depth * 28)}, ${Math.round(105 + star.depth * 105)}, ${star.alpha * twinkle})`;
         context.beginPath();
-        context.arc(x, y, star.size * star.depth, 0, Math.PI * 2);
+        context.arc(x, y, star.size * star.depth, 0, TURN);
         context.fill();
       }
 
-      drawGalaxy(
-        context,
-        width * 0.14 + currentX * 7,
-        height * 0.22 + currentY * 5,
-        Math.min(width, height) * (width < 640 ? 0.18 : 0.24),
-        -0.42,
-        width < 640 ? 0.12 : 0.16,
-        time,
-      );
-      drawGalaxy(
-        context,
-        width * 0.48 + currentX * 10,
-        height * 0.8 + currentY * 8,
-        Math.min(width, height) * (width < 640 ? 0.22 : 0.3),
-        0.3,
-        width < 640 ? 0.08 : 0.11,
-        -time,
-      );
-      drawPulsar(context, width * 0.18 + currentX * 13, height * 0.55 + currentY * 9, Math.min(width * 0.2, 230), time);
+      context.save();
+      context.translate(width * 0.48, height * 0.8);
+      context.rotate(0.3);
+      context.scale(1, 0.34);
+      context.rotate(time * 0.03);
+      context.drawImage(galaxy, -galaxy.width / 2, -galaxy.height / 2);
+      context.restore();
 
-      const blackHoleRadius = Math.min(width, height) * (width < 640 ? 0.105 : 0.135);
-      drawBlackHole(
-        context,
-        width * (width < 640 ? 0.73 : 0.78) + currentX * 20,
-        height * (width < 640 ? 0.22 : 0.3) + currentY * 14,
-        blackHoleRadius,
-        time,
-      );
+      if (meteor) {
+        const progress = (time - meteor.start) / 1.1;
+        if (progress >= 1) {
+          meteor = null;
+          nextMeteor = time + 4 + Math.random() * 5;
+        } else {
+          const travel = Math.max(width, 640) * 0.45;
+          const length = travel * 0.35 * Math.sin(progress * Math.PI);
+          const x = meteor.x - progress * travel;
+          const y = meteor.y + progress * travel * 0.42;
+          const trail = context.createLinearGradient(x, y, x + length, y - length * 0.42);
+          trail.addColorStop(0, `rgba(255, 246, 194, ${0.9 * Math.sin(progress * Math.PI)})`);
+          trail.addColorStop(1, "rgba(255, 212, 0, 0)");
+          context.strokeStyle = trail;
+          context.lineWidth = 2;
+          context.lineCap = "round";
+          context.beginPath();
+          context.moveTo(x, y);
+          context.lineTo(x + length, y - length * 0.42);
+          context.stroke();
+        }
+      } else if (time > nextMeteor) {
+        meteor = { x: width * (0.45 + Math.random() * 0.6), y: height * (0.05 + Math.random() * 0.35), start: time };
+      }
+    }
+
+    function tick(now: number) {
+      frame = requestAnimationFrame(tick);
+      if (now - previous < FRAME_MS) return;
+      time += Math.min(now - previous, 100) / 1000;
+      previous = now;
+      draw();
     }
 
     function resize() {
+      if (!canvas || !context) return;
+      // Phone browsers resize while scrolling as the address bar hides, so only grow for that.
+      if (window.innerWidth === width && window.innerHeight <= height) return;
       width = window.innerWidth;
       height = window.innerHeight;
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, width < 640 ? 1 : 1.5);
+      const small = width < 640;
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(width * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
-      canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      stars = createStars(width < 640 ? 110 : width < 1024 ? 180 : 280);
-      if (reducedMotion.matches) draw(0);
+      stars = createStars(small ? 120 : 320);
+      galaxy = createGalaxy(Math.round(Math.min(width, height) * (small ? 0.4 : 0.42)), small ? 0.1 : 0.13);
+      draw();
     }
 
-    function animate(time: number) {
-      draw(time);
-      frameId = window.requestAnimationFrame(animate);
-    }
-
-    function handlePointerMove(event: PointerEvent) {
-      if (coarsePointer.matches || reducedMotion.matches) return;
-      targetX = event.clientX / width - 0.5;
-      targetY = event.clientY / height - 0.5;
-    }
-
-    function handlePointerLeave() {
-      targetX = 0;
-      targetY = 0;
-    }
-
-    function handleVisibilityChange() {
-      window.cancelAnimationFrame(frameId);
-      if (!document.hidden && !reducedMotion.matches) frameId = window.requestAnimationFrame(animate);
-    }
-
-    function handleMotionPreference() {
-      window.cancelAnimationFrame(frameId);
-      if (reducedMotion.matches) draw(0);
-      else frameId = window.requestAnimationFrame(animate);
+    function update() {
+      cancelAnimationFrame(frame);
+      if (reducedMotion.matches || isBackgroundPaused() || document.hidden) return;
+      previous = performance.now();
+      frame = requestAnimationFrame(tick);
     }
 
     resize();
-    if (!reducedMotion.matches) frameId = window.requestAnimationFrame(animate);
+    update();
     window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    document.documentElement.addEventListener("pointerleave", handlePointerLeave);
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    reducedMotion.addEventListener("change", handleMotionPreference);
-
+    window.addEventListener(BACKGROUND_EVENT, update);
+    document.addEventListener("visibilitychange", update);
+    reducedMotion.addEventListener("change", update);
     return () => {
-      window.cancelAnimationFrame(frameId);
+      cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
-      window.removeEventListener("pointermove", handlePointerMove);
-      document.documentElement.removeEventListener("pointerleave", handlePointerLeave);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-      reducedMotion.removeEventListener("change", handleMotionPreference);
+      window.removeEventListener(BACKGROUND_EVENT, update);
+      document.removeEventListener("visibilitychange", update);
+      reducedMotion.removeEventListener("change", update);
     };
   }, []);
 
   return (
     <div className="cosmic-background" aria-hidden="true">
+      <div className="cosmic-glow" />
       <canvas ref={canvasRef} />
       <div className="cosmic-vignette" />
     </div>

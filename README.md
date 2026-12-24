@@ -10,7 +10,7 @@ The visual direction brings the original portfolio's atmospheric background, cen
 - React 19 and TypeScript
 - Tailwind CSS
 - Project content in the repository, with Sanity for additions
-- A clearly labelled email-app draft for contact
+- A contact form that sends through Resend
 
 ## Local development
 
@@ -30,9 +30,10 @@ NEXT_PUBLIC_SITE_URL=
 NEXT_PUBLIC_SANITY_PROJECT_ID=
 NEXT_PUBLIC_SANITY_DATASET=
 NEXT_PUBLIC_SANITY_API_VERSION=
+RESEND_API_KEY=
 ```
 
-The Sanity project has public development fallbacks in `src/sanity/lib/client.ts`. The contact form opens a draft in the visitor's email app. The visitor reviews and sends it there; the website does not deliver email or claim successful delivery. Fields remain on the page if no email app opens. Direct email is always available.
+The Sanity project has public development fallbacks in `src/sanity/lib/client.ts`. The contact form sends through Resend. Without `RESEND_API_KEY`, local development pretends to send and a live site shows the failure message with the visitor's text kept. Until a domain is verified in Resend, email reaches only the address that owns the Resend account, so that account must use the public email in `src/data/site.ts`.
 
 ## Useful commands
 

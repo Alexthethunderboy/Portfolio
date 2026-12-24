@@ -6,6 +6,8 @@ export interface Project {
   category: ProjectCategory;
   year?: string;
   oneLiner: string;
+  /** What Alex did, in one line, for the main projects. */
+  part?: string;
   techStack: string[];
   thumbnail: string;
   liveUrl: string;
@@ -24,6 +26,7 @@ export const PROJECTS: Project[] = [
     category: "client",
     year: "2026",
     oneLiner: "Restaurant ordering on the web, iPhone and Android, with the staff tools behind it.",
+    part: "I planned, designed, built and secured the website, the phone apps and the staff tools.",
     techStack: ["Next.js", "Expo", "React Native", "Supabase"],
     thumbnail: "/projects/previews/the-outback-grill.webp",
     liveUrl: "https://theoutbackgrill.com",
@@ -44,13 +47,14 @@ export const PROJECTS: Project[] = [
     category: "client",
     year: "2026",
     oneLiner: "A cinematic portfolio for a writer, director and cinematographer.",
+    part: "I built a filmmaker's portfolio that opens like a title sequence.",
     techStack: ["Next.js", "Sanity", "Framer Motion"],
     thumbnail: "/projects/previews/jamin-ugoh.webp",
     liveUrl: "https://jaminugoh.vercel.app",
     githubUrl: `${GITHUB}/jaminugoh`,
     notes: {
       aim: "Give a filmmaker's work the atmosphere of a title sequence, with an easy route to working together.",
-      approach: "Full-screen imagery and restrained type lead into an archive of film work and trailers, managed through Sanity.",
+      approach: "Two cities share the opening screen: colour for Nigeria, black and white for England. Film-poster type leads into the films and trailers, managed through Sanity.",
       status: "Live.",
     },
   },
@@ -60,6 +64,7 @@ export const PROJECTS: Project[] = [
     category: "client",
     year: "2026",
     oneLiner: "A brand refresh and website for a growth and content agency.",
+    part: "I explored three logos, chose the clearest one, then built the website around it.",
     techStack: ["Brand identity", "Next.js", "TypeScript"],
     thumbnail: "/projects/previews/credoreach.webp",
     liveUrl: "https://credoreach.vercel.app",
@@ -76,6 +81,7 @@ export const PROJECTS: Project[] = [
     category: "client",
     year: "2026",
     oneLiner: "A service enquiry website for property maintenance and facility support.",
+    part: "I built the enquiry form, which writes the customer's WhatsApp message for them.",
     techStack: ["Next.js", "TypeScript", "React"],
     thumbnail: "/projects/previews/kan-powers.webp",
     liveUrl: "https://kanpowers.vercel.app",
@@ -140,6 +146,7 @@ export const PROJECTS: Project[] = [
     category: "product",
     year: "2026",
     oneLiner: "A culture picker that chooses your next film, album or book.",
+    part: "My own product. It ends the scroll by drawing one good film, album or book.",
     techStack: ["Next.js", "React", "Tailwind CSS"],
     thumbnail: "/projects/previews/drawn.webp",
     liveUrl: "https://drawn-eta.vercel.app/",
@@ -156,6 +163,7 @@ export const PROJECTS: Project[] = [
     category: "product",
     year: "2026",
     oneLiner: "A Nigerian tax calculator and small-business checker.",
+    part: "My own product. It works through the 2026 Nigerian tax bands and shows every step.",
     techStack: ["Next.js", "TypeScript", "Supabase"],
     thumbnail: "/projects/previews/taxable.webp",
     liveUrl: "https://taxable-psi.vercel.app/",
@@ -220,6 +228,7 @@ export const PROJECTS: Project[] = [
     category: "security",
     year: "2026",
     oneLiner: "A security desk prototype where AI suggests and people decide.",
+    part: "A security desk prototype. Every suggestion sits beside its evidence, and an analyst decides.",
     techStack: ["React", "TypeScript", "Security operations"],
     thumbnail: "/projects/previews/orion-soc.webp",
     liveUrl: "",
@@ -268,6 +277,7 @@ export const PROJECTS: Project[] = [
     category: "experiment",
     year: "2026",
     oneLiner: "The brand system behind this website.",
+    part: "My own brand: a wordmark, a hand-drawn bolt, a tight palette and matching icons.",
     techStack: ["Brand identity", "Logo design", "Design system"],
     thumbnail: "/projects/previews/thunderboy-identity.webp",
     liveUrl: "",
@@ -321,6 +331,18 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://thunderweather.vercel.app/",
     githubUrl: `${GITHUB}/weatherApp`,
   },
+];
+
+/** The projects shown large, in order. The rest go in the short list. */
+export const MAIN_PROJECT_IDS = [
+  "the-outback-grill",
+  "credoreach",
+  "drawn",
+  "jamin-ugoh",
+  "kan-powers",
+  "taxable",
+  "orion-soc",
+  "thunderboy-identity",
 ];
 
 /** CMS entries kept out of the public list. */
