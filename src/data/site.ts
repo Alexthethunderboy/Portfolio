@@ -6,7 +6,7 @@ export const SITE = {
   founder: "Kelechi Alexander Ugoh",
   preferredName: "Alex",
   descriptor: "Creative Technologist",
-  title: "Kelechi Ugoh (Thunderboy) — Creative Technologist",
+  title: "Kelechi Alexander Ugoh (Thunderboy) — Creative Technologist",
   description:
     "Kelechi Alexander Ugoh is a creative technologist designing brands and building websites and mobile apps as Thunderboy.",
   location: "Worldwide",

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: SITE.title,
-    template: "%s — Kelechi Ugoh (Thunderboy)",
+    template: "%s — Kelechi Alexander Ugoh (Thunderboy)",
   },
   description: SITE.description,
   applicationName: SITE.name,
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         url: `${SITE.url}/brand/social/thunderboy-share.png`,
         width: 1200,
         height: 630,
-        alt: "Thunderboy — Creative Technologist. Digital products, visual identity & code.",
+        alt: "Design it. Build it. Keep it safe. Thunderboy, with examples of recent work.",
         type: "image/png",
       },
     ],
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE.title,
     description: SITE.description,
-    images: [{ url: `${SITE.url}/brand/social/thunderboy-share.png`, alt: "Thunderboy — Creative Technologist" }],
+    images: [{ url: `${SITE.url}/brand/social/thunderboy-share.png`, alt: "Design it. Build it. Keep it safe. Thunderboy, with examples of recent work." }],
   },
 };
 

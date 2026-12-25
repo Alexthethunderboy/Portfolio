@@ -8,13 +8,13 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: `${SITE.url}/projects` },
   openGraph: {
-    title: 'Work — Kelechi Ugoh (Thunderboy)', description,
+    title: 'Work — Kelechi Alexander Ugoh (Thunderboy)', description,
     url: `${SITE.url}/projects`, siteName: SITE.name, type: 'website', locale: 'en_GB',
-    images: [{ url: `${SITE.url}/brand/social/thunderboy-share.png`, width: 1200, height: 630, type: 'image/png', alt: 'Thunderboy — Creative Technologist' }],
+    images: [{ url: `${SITE.url}/brand/social/thunderboy-share.png`, width: 1200, height: 630, type: 'image/png', alt: 'Design it. Build it. Keep it safe. Thunderboy, with examples of recent work.' }],
   },
   twitter: {
-    card: 'summary_large_image', title: 'Work — Kelechi Ugoh (Thunderboy)', description,
-    images: [{ url: `${SITE.url}/brand/social/thunderboy-share.png`, alt: 'Thunderboy — Creative Technologist' }],
+    card: 'summary_large_image', title: 'Work — Kelechi Alexander Ugoh (Thunderboy)', description,
+    images: [{ url: `${SITE.url}/brand/social/thunderboy-share.png`, alt: 'Design it. Build it. Keep it safe. Thunderboy, with examples of recent work.' }],
   },
 };
 
